@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prime’s Neon Portfolio — Halloween Special 🎃</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{
+  background:radial-gradient(circle at top,#0a001a,#000);
+  color:#fff;
+  overflow:hidden;
+  height:100vh;
+}
+.center{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+h1{font-size:2.5rem;text-align:center;color:#ff00ff;text-shadow:0 0 20px #ff00ff;}
+button{
+  background:transparent;
+  border:2px solid #00ffff;
+  color:#00ffff;
+  font-size:1rem;
+  padding:10px 25px;
+  margin-top:20px;
+  border-radius:10px;
+  cursor:pointer;
+  transition:.3s;
+  box-shadow:0 0 15px #00ffff;
+}
+button:hover{
+  background:#00ffff;
+  color:#000;
+  box-shadow:0 0 25px #00ffff,0 0 50px #00ffff;
+}
+input{
+  background:rgba(255,255,255,0.05);
+  border:2px solid #ff00ff;
+  border-radius:10px;
+  color:#fff;
+  padding:10px;
+  text-align:center;
+  font-size:1.2rem;
+  width:200px;
+  outline:none;
+  box-shadow:0 0 10px #ff00ff;
+}
+#portfolio{display:none;opacity:0;transition:opacity 1s ease;}
+.fadeIn{display:block!important;opacity:1!important;}
+.glow-text{color:#00ffff;text-shadow:0 0 20px #00ffff,0 0 40px #00ffff;}
+section{
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  height:100vh;
+  flex-wrap:wrap;
+}
+.card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:20px;
+  padding:30px;
+  width:300px;
+  text-align:center;
+  box-shadow:0 0 25px #00ffff;
+  transition:.3s;
+}
+.card:hover{transform:translateY(-10px);box-shadow:0 0 40px #ff00ff;}
+.toggle{
+  background:rgba(255,255,255,0.05);
+  border-radius:10px;
+  padding:10px 20px;
+  display:inline-block;
+  margin:10px;
+  box-shadow:0 0 20px #00ffff;
+  cursor:pointer;
+  transition:.3s;
+}
+.toggle:hover{background:rgba(0,255,255,0.2);}
+.toast{
+  position:fixed;
+  bottom:30px;
+  left:50%;
+  transform:translateX(-50%);
+  background:rgba(0,0,0,0.6);
+  padding:10px 20px;
+  border-radius:20px;
+  color:#fff;
+  box-shadow:0 0 20px #00ffff;
+  animation:fadeInOut 2.5s ease forwards;
+}
+@keyframes fadeInOut{
+  0%{opacity:0;transform:translate(-50%,20px);}
+  20%,80%{opacity:1;transform:translate(-50%,0);}
+  100%{opacity:0;transform:translate(-50%,-20px);}
+}
+</style>
+</head>
+<body>
+
+<!-- 🔒 LOCK SCREEN -->
+<div id="lock" class="center">
+  <div>
+    <h1>🔐 Enter Access Code</h1>
+    <input type="password" id="code" placeholder="••••••">
+    <br>
+    <button id="unlockBtn">Unlock</button>
+  </div>
+</div>
+
+<!-- ✨ PORTFOLIO -->
+<div id="portfolio">
+  <section>
+    <div class="card">
+      <h2 class="glow-text">Prime — Group Lead</h2>
+      <p>Welcome to <strong>Prime’s Group</strong> — where creativity glows brighter than neon!</p>
+      <button onclick="showToast('👻 Joined the Group!')">Join the Group</button>
+      <button onclick="showToast('💾 Downloading CV...')">Download CV</button>
+      <button onclick="showToast('📩 Sharing Portfolio!')">Share</button>
+    </div>
+    <div class="card">
+      <h2 class="glow-text">Controls</h2>
+      <div class="toggle" id="cycleTheme">🌈 Cycle Theme</div>
+      <div class="toggle" id="glowToggle">✨ Glow: ON</div>
+      <div class="toggle" id="soundToggle">🔊 Sound: ON</div>
+      <div class="toggle" id="contactBtn">📨 Contact</div>
+    </div>
+  </section>
+</div>
+
+<script>
+// === PASSWORD ===
+const unlockBtn=document.getElementById('unlockBtn');
+const lock=document.getElementById('lock');
+const portfolio=document.getElementById('portfolio');
+unlockBtn.onclick=()=>{
+  const pass=document.getElementById('code').value;
+  if(pass==='322762'){
+    showToast('✅ Access Granted!');
+    lock.style.display='none';
+    portfolio.classList.add('fadeIn');
+    setTimeout(()=>playSound(),500);
+  }else{
+    showToast('❌ Wrong Code!');
+  }
+};
+
+// === TOAST ===
+function showToast(msg){
+  const toast=document.createElement('div');
+  toast.className='toast';
+  toast.textContent=msg;
+  document.body.appendChild(toast);
+  setTimeout(()=>toast.remove(),2500);
+}
+
+// === SOUNDS ===
+function playSound(){
+  const audio=new Audio('https://assets.mixkit.co/sfx/preview/mixkit-video-game-bonus-2344.mp3');
+  if(soundEnabled) audio.play();
+}
+let soundEnabled=true;
+document.getElementById('soundToggle').onclick=()=>{
+  soundEnabled=!soundEnabled;
+  showToast(soundEnabled?'🔊 Sound ON':'🔇 Sound OFF');
+};
+
+// === GLOW ===
+let glowEnabled=true;
+document.getElementById('glowToggle').onclick=()=>{
+  glowEnabled=!glowEnabled;
+  document.querySelectorAll('.glow-text,.card,.toggle').forEach(el=>{
+    el.style.boxShadow=glowEnabled?'0 0 25px #00ffff':'none';
+  });
+  showToast(glowEnabled?'✨ Glow ON':'🌑 Glow OFF');
+};
+
+// === CYCLE THEME ===
+const themes=[
+  {bg:'radial-gradient(circle at top,#0a001a,#000)',color:'#00ffff'},
+  {bg:'linear-gradient(135deg,#330000,#000)',color:'#ff0044'},
+  {bg:'linear-gradient(135deg,#001a33,#000)',color:'#00bfff'},
+  {bg:'linear-gradient(135deg,#001a00,#000)',color:'#00ff66'}
+];
+let currentTheme=0;
+document.getElementById('cycleTheme').onclick=()=>{
+  currentTheme=(currentTheme+1)%themes.length;
+  document.body.style.background=themes[currentTheme].bg;
+  document.querySelectorAll('.glow-text').forEach(el=>el.style.color=themes[currentTheme].color);
+  showToast('🌈 Theme Cycled!');
+};
+
+// === CONTACT ===
+document.getElementById('contactBtn').onclick=()=>{
+  window.open('https://example.com/contact','_blank');
+  showToast('📨 Opening Contact Page');
+};
+</script>
+</body>
+</html>
